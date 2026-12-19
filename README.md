@@ -16,7 +16,7 @@
 [![Exa](https://img.shields.io/badge/Exa-search-333333)](https://exa.ai/docs/reference/search)
 [![Vercel](https://img.shields.io/badge/Vercel-deploy-000000)](https://vercel.com/docs)
 
-<img src="docs/assets/ui-home.png" alt="Check a claim: paste a claim or try an invented example" width="900">
+![Check a claim: verdict, confidence meter and the balance of independent sources](docs/assets/ui-home.png)
 
 </div>
 
@@ -31,12 +31,23 @@ traceable. Details: [docs/threat_model.md](docs/threat_model.md).
 
 ## 2. 💡 Solution and interface design
 
-The model only labels each passage. Fixed rules in `src/tribunal/core/engine.py` decide.
-
 The interface uses the full width of a laptop screen: a sidebar on the left, the work area on the right.
 Verdicts have their own colours (green Supported, red Contradicted, amber Disputed, grey Not enough evidence),
 the balance beam tilts toward the heavier side, quotes are typed out and highlighted on the source text, and a
 stage loader shows Split, Search, Read, Merge, Weigh while a check runs. Colour and motion never change a verdict.
+
+The screenshots use invented example sources (marked "Illustrative" in the app). They show the real engine's output.
+
+| | |
+|---|---|
+| ![Supported](docs/assets/ui-supported.png) | ![Disputed](docs/assets/ui-disputed.png) |
+| Two independent sources agree | Independent sources on both sides disagree |
+| ![Copies](docs/assets/ui-copies.png) | ![Trace](docs/assets/ui-trace.png) |
+| Four copies count as one source | How it decided |
+| ![Sandbox](docs/assets/ui-sandbox.png) | ![Benchmarks](docs/assets/ui-benchmarks.png) |
+| Fault sandbox | Benchmarks |
+
+The model only labels each passage. Fixed rules in `src/tribunal/core/engine.py` decide.
 
 | Tab | What you do | Principle |
 |---|---|---|
@@ -49,35 +60,6 @@ stage loader shows Split, Search, Read, Merge, Weigh while a check runs. Colour 
 
 **Workflow:** you type a claim and press **Check claim**. You add no data. The app splits the claim, searches
 the live web with Exa (or Tavily), has the model label what each page says, then applies the rules.
-
-### Screenshots
-
-The screenshots below use invented example sources (marked "Illustrative" in the app). They show the real
-engine's output.
-
-**Two independent sources agree: Supported**
-
-<img src="docs/assets/ui-supported.png" alt="Supported verdict with two independent sources" width="900">
-
-**Independent sources on both sides disagree: Disputed**
-
-<img src="docs/assets/ui-disputed.png" alt="Disputed verdict with sources on both sides" width="900">
-
-**Four copies of one page count as one source**
-
-<img src="docs/assets/ui-copies.png" alt="Four copied pages collapsed into one source" width="900">
-
-**How it decided: labels, quote checks and the rule that fired**
-
-<img src="docs/assets/ui-trace.png" alt="Trace of how a verdict was decided" width="900">
-
-**Fault sandbox: break the pipeline on purpose**
-
-<img src="docs/assets/ui-sandbox.png" alt="Fault sandbox" width="900">
-
-**Benchmarks**
-
-<img src="docs/assets/ui-benchmarks.png" alt="Benchmarks lab" width="900">
 
 ## 3. 📊 Data, validation and storage
 
