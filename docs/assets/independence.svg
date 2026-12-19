@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" font-family="Helvetica,Arial,sans-serif" font-size="14" role="img" aria-label="Four copied pages collapse into one independent source">
+  <rect width="760" height="250" fill="#edf1f2"/>
+  <g fill="#fff" stroke="#132a33">
+    <rect x="30" y="30" width="180" height="36" rx="5"/><rect x="30" y="78" width="180" height="36" rx="5"/>
+    <rect x="30" y="126" width="180" height="36" rx="5"/><rect x="30" y="174" width="180" height="36" rx="5"/>
+    <rect x="348" y="108" width="160" height="36" rx="5"/><rect x="342" y="102" width="160" height="36" rx="5"/><rect x="336" y="96" width="160" height="36" rx="5"/>
+    <rect x="590" y="96" width="140" height="44" rx="5"/>
+  </g>
+  <g fill="#132a33">
+    <text x="48" y="53">daily-buzz: wire text</text><text x="48" y="101">city-scroll: wire text</text>
+    <text x="48" y="149">newsmix: wire text</text><text x="48" y="197">trendpost: wire text</text>
+    <text x="372" y="119">1 source cluster</text><text x="614" y="115">Not enough</text><text x="626" y="132">evidence</text>
+    <text x="232" y="232">shared 5-word runs: same source</text><text x="518" y="180">needs 2 independent</text>
+  </g>
+  <g stroke="#156577" stroke-width="2" fill="none">
+    <path d="M210 48 C270 48 270 114 334 114"/><path d="M210 96 C260 96 270 114 334 114"/>
+    <path d="M210 144 C260 144 270 114 334 114"/><path d="M210 192 C270 192 270 114 334 114"/><path d="M510 118 H588"/>
+  </g>
+</svg>
