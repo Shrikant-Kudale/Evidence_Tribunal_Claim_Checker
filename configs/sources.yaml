@@ -1,0 +1,39 @@
+# Domains treated as "strong" sources. This is an editorial choice and carries bias:
+# edit it to suit your audience. A leading dot matches any subdomain of that suffix.
+strong_domains:
+  - reuters.com
+  - apnews.com
+  - bbc.com
+  - bbc.co.uk
+  - nature.com
+  - science.org
+  - britannica.com
+  - who.int
+  - un.org
+  - worldbank.org
+  - nasa.gov
+  - .gov
+  - .gov.in
+  - .nic.in
+  - .gov.uk
+  - .edu
+  - .ac.in
+  - .ac.uk
+# Excluded from search during benchmarking so the published fact-check is not "found".
+fact_check_domains:
+  - snopes.com
+  - politifact.com
+  - factcheck.org
+  - fullfact.org
+  - africacheck.org
+  - boomlive.in
+  - altnews.in
+  - factly.in
+  - newschecker.in
+  - vishvasnews.com
+  - leadstories.com
+  - checkyourfact.com
+  - factcheck.afp.com
+  - misbar.com
+  - verafiles.org
+  - factcheck.thedispatch.com
