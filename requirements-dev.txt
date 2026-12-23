@@ -1,0 +1,4 @@
+-r requirements.txt
+uvicorn==0.40.0
+pytest==9.0.2
+matplotlib==3.10.8
