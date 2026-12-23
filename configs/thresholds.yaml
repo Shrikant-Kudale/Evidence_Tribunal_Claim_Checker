@@ -1,0 +1,23 @@
+# Every tunable number. "status: unvalidated" means it is a reasoned starting value,
+# not one tuned on labelled real data. Sensitivity on the synthetic simulator:
+# eval/results/sensitivity.json (python -m eval.run_offline).
+duplicate:
+  shingle_words: 3          # word n-gram size; chosen on synthetic dev seeds (python -m eval.select_rules)
+  containment: 0.40         # shared / smaller set at or above this = same source; synthetic dev seeds
+verdict:
+  min_independent: 2        # independent clusters needed for Supported / Contradicted
+  strong_weight: 1.5        # weight of a strong source cluster (others weigh 1); synthetic dev seeds
+  conflict_ratio: 0.50      # Disputed if the lighter side weighs at least this share of the heavier
+retrieval:
+  max_subclaims: 3          # caps search credits and LLM tokens per check
+  results_per_search: 8     # Tavily results requested (basic search = 1 credit)
+  passages_per_subclaim: 7  # passages sent to the stance judge
+  passage_chars: 900        # most relevant excerpt kept from each page
+  judge_char_budget: 13000  # all passages together, to stay under Groq's 8,000 tokens/minute
+  search_depth: advanced    # longer, more relevant snippets; 2 Tavily credits per search
+  second_search: true       # a second "fact check" search per statement, to surface counter-evidence
+  bm25_k1: 1.5
+  bm25_b: 0.75
+limits:
+  claim_min_chars: 12
+  claim_max_chars: 1000
