@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f2f4fb;
+  --color-sheet: #ffffff;
+  --color-ink: #0f172a;
+  --color-mute: #56607a;
+  --color-line: #e1e6f2;
+  --color-for: #047857;
+  --color-against: #be123c;
+  --color-split: #b45309;
+  --color-marker: #fde047;
+  --color-brand: #4f46e5;
+  --color-navy: #0b1233;
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --font-serif: "Literata Variable", Georgia, serif;
+}
+
+body {
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(60rem 40rem at 90% -10%, rgb(129 140 248 / .16), transparent 60%),
+    radial-gradient(50rem 36rem at 0% 100%, rgb(52 211 153 / .12), transparent 60%),
+    var(--color-paper);
+  background-attachment: fixed;
+}
+:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; }
+.wide { font-stretch: 122%; }
+
+/* The sentence a source relies on: a highlighter runs across it, then glows softly. */
+mark.hl {
+  color: inherit;
+  padding: 0 .15em;
+  border-radius: .3em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  background: linear-gradient(100deg, rgb(253 224 71 / .95), rgb(250 204 21 / .75)) no-repeat left / 0% 100%;
+  animation: sweep 1.2s cubic-bezier(.3, .7, .2, 1) var(--d, 0s) forwards, glow 3.6s ease-in-out calc(var(--d, 0s) + 1.4s) infinite;
+}
+@keyframes sweep { to { background-size: 100% 100%; } }
+@keyframes glow { 50% { box-shadow: 0 0 .9rem rgb(250 204 21 / .55); } }
+
+.caret::after {
+  content: ""; display: inline-block; width: 2px; height: 1.05em; margin-left: 2px;
+  vertical-align: -.15em; background: currentColor; animation: blink 1s steps(2) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Sources settle onto their side one after another. */
+@keyframes settle { from { opacity: 0; transform: translateY(-16px) scale(.98); } }
+.settle { animation: settle 520ms cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes fade { from { opacity: 0; } }
+.fade { animation: fade 220ms ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+.rise { animation: rise 560ms cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
+.pop { animation: pop 520ms cubic-bezier(.2, .8, .3, 1) both; }
+
+/* Hero background: slow drifting colour. */
+.orb { position: absolute; border-radius: 9999px; filter: blur(48px); opacity: .55; animation: drift 14s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate3d(40px, 24px, 0) scale(1.15); } }
+
+@keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+.bar-run::after { content: ""; position: absolute; inset: 0; width: 40%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .75), transparent); animation: slide 1.4s linear infinite; }
+@keyframes ping-soft { 75%, 100% { transform: scale(2.2); opacity: 0; } }
+.ping-soft::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: ping-soft 2s cubic-bezier(0, 0, .2, 1) infinite; }
+@keyframes shine { to { background-position: -200% 0; } }
+.skeleton { background: linear-gradient(90deg, #e8ecf6 25%, #f6f8fd 50%, #e8ecf6 75%) 0 0 / 200% 100%; animation: shine 1.6s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  mark.hl { background-size: 100% 100%; }
+}
