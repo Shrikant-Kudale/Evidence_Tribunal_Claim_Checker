@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "cd frontend && npm ci",
+  "buildCommand": "cd frontend && npm run build",
+  "outputDirectory": "frontend/dist",
+  "functions": {
+    "api/main.py": {
+      "maxDuration": 120,
+      "excludeFiles": "{frontend/**,tests/**,docs/**,.github/**,data/**,scripts/**}"
+    }
+  },
+  "rewrites": [{ "source": "/api/(.*)", "destination": "/api/main" }]
+}
