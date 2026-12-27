@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "data": "synthetic (eval/simulator.py)",
+    "measures": "decision rules only, not real-world accuracy",
+    "cases": 2000,
+    "seeds": [
+      201,
+      202,
+      203,
+      204,
+      205
+    ],
+    "assumptions": {
+      "strong_origin_accuracy": 0.92,
+      "weak_origin_accuracy": 0.75,
+      "strong_origin_share": 0.35,
+      "origin_silent_rate": 0.2,
+      "max_reprints": 4,
+      "reprint_probability": 0.35,
+      "judge_error_rate": 0.06,
+      "max_edited_words_per_reprint": 6,
+      "fabricated_quote_share_of_errors": 0.8
+    },
+    "python": "3.13.18",
+    "date": "2026-12-14"
+  },
+  "systems": {
+    "Full rules": {
+      "decisive_rate": 0.331,
+      "decisive_precision": 0.8293,
+      "n": 2000,
+      "accuracy": 0.6555,
+      "accuracy_ci95": [
+        0.634,
+        0.676
+      ],
+      "macro_f1": 0.65,
+      "per_class": {
+        "supported": {
+          "precision": 0.774,
+          "recall": 0.548,
+          "f1": 0.642,
+          "support": 500
+        },
+        "contradicted": {
+          "precision": 0.893,
+          "recall": 0.55,
+          "f1": 0.681,
+          "support": 500
+        },
+        "disputed": {
+          "precision": 0.56,
+          "recall": 0.544,
+          "f1": 0.552,
+          "support": 500
+        },
+        "not_enough_evidence": {
+          "precision": 0.575,
+          "recall": 0.98,
+          "f1": 0.725,
+          "support": 500
+        }
+      },
+      "accuracy_by_seed": [
+        0.6625,
+        0.6575,
+        0.6475,
+        0.6475,
+        0.6625
+      ],
+      "delta_vs_full": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Without duplicate clustering": {
+      "decisive_rate": 0.529,
+      "decisive_precision": 0.6153,
+      "n": 2000,
+      "accuracy": 0.6115,
+      "accuracy_ci95": [
+        0.5895,
+        0.6345
+      ],
+      "macro_f1": 0.6105,
+      "per_class": {
+        "supported": {
+          "precision": 0.581,
+          "recall": 0.644,
+          "f1": 0.611,
+          "support": 500
+        },
+        "contradicted": {
+          "precision": 0.653,
+          "recall": 0.658,
+          "f1": 0.655,
+          "support": 500
+        },
+        "disputed": {
+          "precision": 0.55,
+          "recall": 0.496,
+          "f1": 0.522,
+          "support": 500
+        },
+        "not_enough_evidence": {
+          "precision": 0.66,
+          "recall": 0.648,
+          "f1": 0.654,
+          "support": 500
+        }
+      },
+      "accuracy_by_seed": [
+        0.6475,
+        0.6125,
+        0.6125,
+        0.57,
+        0.615
+      ],
+      "delta_vs_full": {
+        "mean": -0.044,
+        "ci95": [
+          -0.062,
+          -0.0245
+        ]
+      }
+    },
+    "Without quote check": {
+      "decisive_rate": 0.3465,
+      "decisive_precision": 0.7518,
+      "n": 2000,
+      "accuracy": 0.603,
+      "accuracy_ci95": [
+        0.581,
+        0.624
+      ],
+      "macro_f1": 0.6013,
+      "per_class": {
+        "supported": {
+          "precision": 0.701,
+          "recall": 0.524,
+          "f1": 0.6,
+          "support": 500
+        },
+        "contradicted": {
+          "precision": 0.812,
+          "recall": 0.518,
+          "f1": 0.632,
+          "support": 500
+        },
+        "disputed": {
+          "precision": 0.492,
+          "recall": 0.532,
+          "f1": 0.511,
+          "support": 500
+        },
+        "not_enough_evidence": {
+          "precision": 0.547,
+          "recall": 0.838,
+          "f1": 0.662,
+          "support": 500
+        }
+      },
+      "accuracy_by_seed": [
+        0.605,
+        0.605,
+        0.6,
+        0.6025,
+        0.6025
+      ],
+      "delta_vs_full": {
+        "mean": -0.0525,
+        "ci95": [
+          -0.066,
+          -0.0405
+        ]
+      }
+    },
+    "Without strong sources": {
+      "decisive_rate": 0.286,
+      "decisive_precision": 0.8794,
+      "n": 2000,
+      "accuracy": 0.6525,
+      "accuracy_ci95": [
+        0.6325,
+        0.673
+      ],
+      "macro_f1": 0.6465,
+      "per_class": {
+        "supported": {
+          "precision": 0.827,
+          "recall": 0.496,
+          "f1": 0.62,
+          "support": 500
+        },
+        "contradicted": {
+          "precision": 0.938,
+          "recall": 0.51,
+          "f1": 0.661,
+          "support": 500
+        },
+        "disputed": {
+          "precision": 0.542,
+          "recall": 0.624,
+          "f1": 0.58,
+          "support": 500
+        },
+        "not_enough_evidence": {
+          "precision": 0.575,
+          "recall": 0.98,
+          "f1": 0.725,
+          "support": 500
+        }
+      },
+      "accuracy_by_seed": [
+        0.6675,
+        0.655,
+        0.6325,
+        0.6425,
+        0.665
+      ],
+      "delta_vs_full": {
+        "mean": -0.003,
+        "ci95": [
+          -0.013,
+          0.007
+        ]
+      }
+    }
+  }
+}
