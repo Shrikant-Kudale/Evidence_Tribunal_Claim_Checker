@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "runs": 1000,
+    "warmup": 50,
+    "machine": "x86_64",
+    "cpus": 2,
+    "python": "3.13.18",
+    "date": "2026-12-14",
+    "excluded": "network, web search and language-model time"
+  },
+  "stages": {
+    "BM25 ranking": {
+      "p50_ms": 0.1218,
+      "p95_ms": 0.263,
+      "p99_ms": 0.3928
+    },
+    "Quote check": {
+      "p50_ms": 0.0772,
+      "p95_ms": 0.1791,
+      "p99_ms": 0.2468
+    },
+    "Clustering": {
+      "p50_ms": 0.1152,
+      "p95_ms": 0.3168,
+      "p99_ms": 0.4891
+    },
+    "Verdict and counterfactuals": {
+      "p50_ms": 0.0242,
+      "p95_ms": 0.0492,
+      "p99_ms": 0.0924
+    }
+  },
+  "fixture_pipeline": {
+    "p50_ms": 0.3199,
+    "p95_ms": 0.6063,
+    "p99_ms": 0.6509
+  }
+}
