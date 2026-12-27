@@ -1,0 +1,212 @@
+{
+  "meta": {
+    "data": "synthetic (eval/simulator.py)",
+    "measures": "decision rules only, not real-world accuracy",
+    "cases": 2000,
+    "seeds": [
+      201,
+      202,
+      203,
+      204,
+      205
+    ],
+    "assumptions": {
+      "strong_origin_accuracy": 0.92,
+      "weak_origin_accuracy": 0.75,
+      "strong_origin_share": 0.35,
+      "origin_silent_rate": 0.2,
+      "max_reprints": 4,
+      "reprint_probability": 0.35,
+      "judge_error_rate": 0.06,
+      "max_edited_words_per_reprint": 6,
+      "fabricated_quote_share_of_errors": 0.8
+    },
+    "python": "3.13.18",
+    "date": "2026-12-14"
+  },
+  "systems": {
+    "Majority class": {
+      "decisive_rate": 1.0,
+      "decisive_precision": 0.25,
+      "n": 2000,
+      "accuracy": 0.25,
+      "accuracy_ci95": [
+        0.232,
+        0.269
+      ],
+      "macro_f1": 0.1,
+      "per_class": {
+        "supported": {
+          "precision": 0.25,
+          "recall": 1.0,
+          "f1": 0.4,
+          "support": 500
+        },
+        "contradicted": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 500
+        },
+        "disputed": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 500
+        },
+        "not_enough_evidence": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 500
+        }
+      },
+      "accuracy_by_seed": [
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "Page vote": {
+      "decisive_rate": 0.8455,
+      "decisive_precision": 0.4565,
+      "n": 2000,
+      "accuracy": 0.479,
+      "accuracy_ci95": [
+        0.4585,
+        0.5025
+      ],
+      "macro_f1": 0.4305,
+      "per_class": {
+        "supported": {
+          "precision": 0.436,
+          "recall": 0.758,
+          "f1": 0.554,
+          "support": 500
+        },
+        "contradicted": {
+          "precision": 0.478,
+          "recall": 0.786,
+          "f1": 0.595,
+          "support": 500
+        },
+        "disputed": {
+          "precision": 0.44,
+          "recall": 0.168,
+          "f1": 0.243,
+          "support": 500
+        },
+        "not_enough_evidence": {
+          "precision": 0.864,
+          "recall": 0.204,
+          "f1": 0.33,
+          "support": 500
+        }
+      },
+      "accuracy_by_seed": [
+        0.4825,
+        0.4925,
+        0.495,
+        0.4575,
+        0.4675
+      ]
+    },
+    "Version 1 rules": {
+      "decisive_rate": 0.427,
+      "decisive_precision": 0.7037,
+      "n": 2000,
+      "accuracy": 0.5565,
+      "accuracy_ci95": [
+        0.534,
+        0.5775
+      ],
+      "macro_f1": 0.5265,
+      "per_class": {
+        "supported": {
+          "precision": 0.647,
+          "recall": 0.606,
+          "f1": 0.626,
+          "support": 500
+        },
+        "contradicted": {
+          "precision": 0.772,
+          "recall": 0.596,
+          "f1": 0.673,
+          "support": 500
+        },
+        "disputed": {
+          "precision": 0.55,
+          "recall": 0.142,
+          "f1": 0.226,
+          "support": 500
+        },
+        "not_enough_evidence": {
+          "precision": 0.434,
+          "recall": 0.882,
+          "f1": 0.581,
+          "support": 500
+        }
+      },
+      "accuracy_by_seed": [
+        0.59,
+        0.5575,
+        0.54,
+        0.535,
+        0.56
+      ]
+    },
+    "Tribunal rules": {
+      "decisive_rate": 0.331,
+      "decisive_precision": 0.8293,
+      "n": 2000,
+      "accuracy": 0.6555,
+      "accuracy_ci95": [
+        0.634,
+        0.676
+      ],
+      "macro_f1": 0.65,
+      "per_class": {
+        "supported": {
+          "precision": 0.774,
+          "recall": 0.548,
+          "f1": 0.642,
+          "support": 500
+        },
+        "contradicted": {
+          "precision": 0.893,
+          "recall": 0.55,
+          "f1": 0.681,
+          "support": 500
+        },
+        "disputed": {
+          "precision": 0.56,
+          "recall": 0.544,
+          "f1": 0.552,
+          "support": 500
+        },
+        "not_enough_evidence": {
+          "precision": 0.575,
+          "recall": 0.98,
+          "f1": 0.725,
+          "support": 500
+        }
+      },
+      "accuracy_by_seed": [
+        0.6625,
+        0.6575,
+        0.6475,
+        0.6475,
+        0.6625
+      ]
+    }
+  },
+  "paired_gain_over_page_vote": {
+    "mean": 0.1765,
+    "ci95": [
+      0.1495,
+      0.2035
+    ]
+  }
+}
