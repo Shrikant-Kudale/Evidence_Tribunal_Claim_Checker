@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "data": "synthetic (eval/simulator.py)",
+    "measures": "decision rules only, not real-world accuracy",
+    "cases": 2000,
+    "seeds": [
+      201,
+      202,
+      203,
+      204,
+      205
+    ],
+    "assumptions": {
+      "strong_origin_accuracy": 0.92,
+      "weak_origin_accuracy": 0.75,
+      "strong_origin_share": 0.35,
+      "origin_silent_rate": 0.2,
+      "max_reprints": 4,
+      "reprint_probability": 0.35,
+      "judge_error_rate": 0.06,
+      "max_edited_words_per_reprint": 6,
+      "fabricated_quote_share_of_errors": 0.8
+    },
+    "python": "3.13.18",
+    "date": "2026-12-14"
+  },
+  "systems": {
+    "Best possible from source counts": {
+      "decisive_rate": 0.423,
+      "decisive_precision": 0.7719,
+      "n": 2000,
+      "accuracy": 0.687,
+      "accuracy_ci95": [
+        0.6665,
+        0.707
+      ],
+      "macro_f1": 0.6823,
+      "per_class": {
+        "supported": {
+          "precision": 0.742,
+          "recall": 0.64,
+          "f1": 0.687,
+          "support": 500
+        },
+        "contradicted": {
+          "precision": 0.802,
+          "recall": 0.666,
+          "f1": 0.728,
+          "support": 500
+        },
+        "disputed": {
+          "precision": 0.584,
+          "recall": 0.524,
+          "f1": 0.552,
+          "support": 500
+        },
+        "not_enough_evidence": {
+          "precision": 0.651,
+          "recall": 0.918,
+          "f1": 0.762,
+          "support": 500
+        }
+      }
+    }
+  }
+}
