@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "data": "synthetic (eval/simulator.py)",
+    "measures": "decision rules only, not real-world accuracy",
+    "cases": 2000,
+    "seeds": [
+      201,
+      202,
+      203,
+      204,
+      205
+    ],
+    "assumptions": {
+      "strong_origin_accuracy": 0.92,
+      "weak_origin_accuracy": 0.75,
+      "strong_origin_share": 0.35,
+      "origin_silent_rate": 0.2,
+      "max_reprints": 4,
+      "reprint_probability": 0.35,
+      "judge_error_rate": 0.06,
+      "max_edited_words_per_reprint": 6,
+      "fabricated_quote_share_of_errors": 0.8
+    },
+    "python": "3.13.18",
+    "date": "2026-12-14"
+  },
+  "sweeps": {
+    "containment": [
+      {
+        "value": 0.2,
+        "accuracy": 0.6555,
+        "macro_f1": 0.65
+      },
+      {
+        "value": 0.4,
+        "accuracy": 0.6555,
+        "macro_f1": 0.65
+      },
+      {
+        "value": 0.6,
+        "accuracy": 0.6525,
+        "macro_f1": 0.647
+      },
+      {
+        "value": 0.8,
+        "accuracy": 0.63,
+        "macro_f1": 0.6278
+      },
+      {
+        "value": 1.0,
+        "accuracy": 0.6005,
+        "macro_f1": 0.5988
+      }
+    ],
+    "conflict_ratio": [
+      {
+        "value": 0.3,
+        "accuracy": 0.6465,
+        "macro_f1": 0.6395
+      },
+      {
+        "value": 0.4,
+        "accuracy": 0.6525,
+        "macro_f1": 0.6462
+      },
+      {
+        "value": 0.5,
+        "accuracy": 0.6555,
+        "macro_f1": 0.65
+      },
+      {
+        "value": 0.7,
+        "accuracy": 0.6075,
+        "macro_f1": 0.5905
+      },
+      {
+        "value": 1.0,
+        "accuracy": 0.587,
+        "macro_f1": 0.5535
+      }
+    ],
+    "min_independent": [
+      {
+        "value": 1,
+        "accuracy": 0.5655,
+        "macro_f1": 0.5505
+      },
+      {
+        "value": 2,
+        "accuracy": 0.6555,
+        "macro_f1": 0.65
+      },
+      {
+        "value": 3,
+        "accuracy": 0.5235,
+        "macro_f1": 0.4982
+      }
+    ]
+  }
+}
